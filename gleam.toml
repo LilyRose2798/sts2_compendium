@@ -1,0 +1,24 @@
+name = "sts2_compendium"
+version = "1.0.0"
+target = "javascript"
+description = "A card compendium for Slay the Spire 2"
+licences = ["MIT"]
+repository = { type = "forgejo", host = "whitespace.moe", user = "lily", repo = "sts2_compendium" }
+
+[dependencies]
+gleam_stdlib = ">= 0.44.0 and < 2.0.0"
+lustre = ">= 5.6.0 and < 6.0.0"
+
+[dev_dependencies]
+gleeunit = ">= 1.0.0 and < 2.0.0"
+lustre_dev_tools = ">= 2.3.5 and < 3.0.0"
+
+[tools.lustre.bin]
+bun = "system"
+
+[tools.lustre.html]
+title = "Slay the Spire 2 Card Compendium"
+meta = [{ name = "color-scheme", content = "dark light" }]
+links = [{ rel = "preload", href = "https://static.spire.moe/font/Kreon-Regular.ttf", as = "font", type = "font/ttf", crossorigin = "" }]
+stylesheets = [{ content = "@font-face { font-family: \"Kreon\"; src: url(\"https://static.spire.moe/font/Kreon-Regular.ttf\") format(\"truetype\"); } body { margin: 0; background-color: #111 } #app { overflow-x: hidden; }" }]
+scripts = [{ src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" }]
