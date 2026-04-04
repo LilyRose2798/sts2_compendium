@@ -5,4 +5,7 @@ erl_crash.dump
 /static
 /.lustre
 /dist
+/sts2_assets
+/pck
+/ui_assets
 Caddyfile

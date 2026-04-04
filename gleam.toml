@@ -18,7 +18,90 @@ bun = "system"
 
 [tools.lustre.html]
 title = "Slay the Spire 2 Card Compendium"
-meta = [{ name = "color-scheme", content = "dark light" }]
-links = [{ rel = "preload", href = "https://static.spire.moe/font/Kreon-Regular.ttf", as = "font", type = "font/ttf", crossorigin = "" }]
-stylesheets = [{ content = "@font-face { font-family: \"Kreon\"; src: url(\"https://static.spire.moe/font/Kreon-Regular.ttf\") format(\"truetype\"); } body { margin: 0; background-color: #111 } #app { overflow-x: hidden; }" }]
-scripts = [{ src = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" }]
+meta = [{ name = "color-scheme", content = "dark" }]
+links = [
+  { rel = "icon", href = "https://static.spire.moe/image/sts2/ui/energy_ironclad.png", type = "image/png", crossorigin = "" },
+  { rel = "preload", href = "https://static.spire.moe/font/Kreon-Regular.ttf", as = "font", type = "font/ttf", crossorigin = "" },
+  { rel = "preload", href = "https://static.spire.moe/font/Kreon-Bold.ttf", as = "font", type = "font/ttf", crossorigin = "" }
+]
+stylesheets = [{ content = ''' 
+      @font-face {
+        font-family: "Kreon";
+        font-weight: normal;
+        src: url("https://static.spire.moe/font/Kreon-Regular.ttf") format("truetype");
+      }
+
+      @font-face {
+        font-family: "Kreon";
+        font-weight: bold;
+        src: url("https://static.spire.moe/font/Kreon-Bold.ttf") format("truetype");
+      }
+
+      body {
+        margin: 0;
+        background-color: #111
+      }
+
+      #app {
+        overflow-x: hidden;
+        margin: 1em;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2em;
+        align-items: center;
+        font-size: 1.2rem;
+        font-family: "Kreon", sans-serif;
+        color: oldlace;
+      }
+
+      input[type=checkbox], input[type=range], select, label, button {
+        cursor: pointer;
+      }
+
+      input, select, button {
+        font-size: inherit;
+        font-weight: inherit;
+        font-family: inherit;
+        color: inherit;
+        background-color: #222;
+        border: none;
+        padding: 0 0.8em;
+        height: 2.4em;
+      }
+
+      input:hover, input:focus, select:hover, select:focus, button:hover, button:focus {
+        background-color: #333;
+      }
+
+      input[type=checkbox], input[type=range] {
+        padding: unset;
+        height: unset;
+      }
+
+      input[type=checkbox] {
+        transform: scale(1.5);
+      }
+
+      label {
+        user-select: none;
+      }
+
+      .card, .card-wrapper {
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .card-wrapper {
+        transition: transform 0.1s ease-in-out;
+      }
+
+      .card-wrapper:hover {
+        transform: scale(1.1)
+      }
+
+      .card {
+        position: relative;
+        width: 1024px;
+        height: 1024px;
+      }
+    ''' }]
